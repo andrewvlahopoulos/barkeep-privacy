@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- The recipe comes from the link itself, so nothing here may load or run anything else. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="robots" content="noindex" />
+<title>A recipe from BarKeep</title>
+<link rel="icon" href="/assets/icon.png" />
+<link rel="stylesheet" href="recipe.css" />
+<!-- A link preview can't see the recipe: it's after the #, which is never sent to the server. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BarKeep" />
+<meta property="og:title" content="A recipe from BarKeep" />
+<meta property="og:description" content="Open it to see the ingredients and how to make it." />
+<meta property="og:image" content="https://homebarkeep.com/assets/og.png" />
+</head>
+<body>
+<main>
+  <article id="recipe" hidden>
+    <p class="eyebrow">Shared recipe</p>
+    <h1 id="name"></h1>
+    <p id="detail" class="soft"></p>
+    <h2>Ingredients</h2>
+    <ul id="ingredients"></ul>
+    <section id="method" hidden>
+      <h2>Instructions</h2>
+      <p id="instructions"></p>
+    </section>
+  </article>
+
+  <div id="problem" hidden>
+    <h1>This link didn&rsquo;t work</h1>
+    <p class="soft">Part of it may be missing. Ask for it to be sent again.</p>
+  </div>
+  <noscript><p>Turn on JavaScript to see this recipe.</p></noscript>
+
+  <aside>
+    <img src="/assets/icon.png" alt="" width="56" height="56" />
+    <h2>See what your bar can make</h2>
+    <p>Add your bottles to BarKeep and it finds the drinks they make. Free for iPhone and iPad.</p>
+    <a class="cta" href="https://apps.apple.com/app/id6799778113">Get BarKeep on the App Store</a>
+    <a id="open" class="open" hidden>Have version 1.7 or later? Open in BarKeep</a>
+  </aside>
+</main>
+<footer>
+  <p>The recipe is in the link itself and isn&rsquo;t sent to this website.</p>
+  <a href="/">BarKeep</a> <a href="/privacy/">Privacy</a> <a href="/support/">Support</a>
+</footer>
+<script src="recipe.js"></script>
+</body>
+</html>

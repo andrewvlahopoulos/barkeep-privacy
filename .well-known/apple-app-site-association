@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["YG7ML6BV7E.Vhop-Inc.BarKeep"],
+        "components": [{ "/": "/r/*", "comment": "Recipe links" }]
+      }
+    ]
+  }
+}

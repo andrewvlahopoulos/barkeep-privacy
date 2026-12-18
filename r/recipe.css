@@ -1,0 +1,46 @@
+/* BarKeep's own colours, the same tokens as the rest of the site. */
+:root {
+  color-scheme: light dark;
+  --bg: #fbf7f2; --raised: #f3ebe0; --ink: #241f1a; --ink-soft: #5c534a;
+  --rule: #e4dccf; --accent: #9c5226; --on-accent: #fffaf5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1712; --raised: #262019; --ink: #f3ece1; --ink-soft: #b9ada0;
+    --rule: #3a3229; --accent: #e08a52; --on-accent: #1b1712;
+  }
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/assets/fonts/SourceSerif4-Semibold.otf") format("opentype");
+  font-weight: 600;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); overflow-wrap: anywhere;
+  font: 400 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.5rem 1rem; }
+h1, aside h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 8vw, 2.75rem); line-height: 1.1; margin: 0 0 0.4rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+.eyebrow { color: var(--accent); font-size: 0.875rem; font-weight: 600; margin: 0 0 0.35rem; }
+.soft { color: var(--ink-soft); }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+li span:last-child { color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#instructions { white-space: pre-line; }
+aside { margin-top: 2.5rem; padding: 1.5rem; border-radius: 16px; background: var(--raised); text-align: center; }
+aside img { border-radius: 13px; }
+aside h2 { font-size: 1.4rem; margin: 0.5rem 0 0; }
+.cta {
+  display: inline-block; margin-top: 0.75rem; padding: 0.7rem 1.5rem; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none;
+}
+.open { display: block; margin-top: 0.5rem; padding: 0.6rem; color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+footer { padding: 1.5rem 1.5rem 3rem; text-align: center; color: var(--ink-soft); font-size: 0.9rem; }
+footer a { display: inline-block; padding: 0.5rem; color: var(--accent); }
