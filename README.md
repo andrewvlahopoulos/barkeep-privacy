@@ -70,3 +70,12 @@ pages, so the three pages read as one site.
 15 recipes fully reachable from it, using the app's real ingredient-matching rule (category, or the
 first `acceptableNames` entry where one exists, so sweet and dry vermouth stay distinct). Every drink
 the demo lists is genuinely makeable from the selected bottles.
+
+## Recipe links (`/r/`)
+
+`r/` shows a recipe shared from BarKeep 1.7 or later to people who don't have the app. The recipe is in the
+part of the link after `#`, which is never sent to the server. The format belongs to the app's
+`RecipeLink.swift`; change `r/recipe.js` with it, and keep old links working.
+
+`.well-known/apple-app-site-association` is what lets iOS open those links in the app. `.nojekyll` is
+there because GitHub Pages otherwise leaves out folders that start with a dot.
