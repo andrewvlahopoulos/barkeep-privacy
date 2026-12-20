@@ -73,14 +73,15 @@
 <body>
 <main>
   <h1>BarKeep Privacy Policy</h1>
-  <p class="updated">Last updated December 15, 2026</p>
+  <p class="updated">Last updated December 19, 2026</p>
 
   <p>
     BarKeep is a personal home-bar inventory app for iPhone. It has no user
     accounts, no advertising SDKs of any kind. It uses one
     privacy-focused analytics SDK, which you can turn off, and it operates one
-    small server used by a single optional feature — both are described in
-    full below. This page explains, in plain terms, exactly what data the app
+    small server used by a few optional features: written tasting notes,
+    feedback you send, and chats you choose to share with us. All are
+    described in full below. This page explains, in plain terms, exactly what data the app
     touches and where it goes.
   </p>
 
@@ -92,7 +93,7 @@
     as a matter of course.
   </p>
   <p>
-    Three things are worth stating plainly, because "all of it stays on your phone"
+    Five things are worth stating plainly, because "all of it stays on your phone"
     would not be quite true:
   </p>
   <ul>
@@ -104,6 +105,10 @@
       that one recipe leaves your device. See "Written tasting notes" below.</li>
     <li>From version 1.1, <strong>identifying a bottle from a photo</strong> usually sends that
       photo to Apple's Private Cloud Compute. It never reaches us. See "Camera &amp; Photos" below.</li>
+    <li>If you choose <strong>Claude</strong> in Settings and add your own API key, what you ask it to
+      read or answer goes to Anthropic. See "Optional: Claude" below.</li>
+    <li>If you turn on Chat Transcript Logging or flag a reply, <strong>that chat is sent to us</strong>.
+      See "Chat transcript logging" below.</li>
   </ul>
 
   <h2>Camera &amp; Photos</h2>
@@ -126,20 +131,22 @@
   </p>
   <p>
     <strong>Identifying a menu from a photo, and importing a recipe from text,</strong> run
-    entirely on your iPhone in every version, using Apple's on-device Apple Intelligence
-    models. Those photos and that text never leave the device.
+    entirely on your iPhone with Apple Intelligence, using Apple's on-device
+    models. Those photos and that text don't leave the device unless you choose Claude, described next.
   </p>
 
-  <h2>Optional: Claude Cloud identification</h2>
+  <h2>Optional: Claude</h2>
   <p>
-    Settings offers an optional alternative: identifying bottles/menus using
-    Anthropic's Claude API instead of Apple Intelligence. This is off by
+    Settings offers an optional alternative: using
+    Anthropic's Claude API instead of Apple Intelligence to identify bottles and menus,
+    to import recipes from text, and to answer "Ask the Barkeep". This is off by
     default and only activates if you turn it on yourself and supply your
     own Anthropic API key.
   </p>
   <p>If you turn this on:</p>
   <ul>
-    <li>The specific photo you're identifying is sent directly to Anthropic's API to generate a result.</li>
+    <li>For a bottle or menu, the specific photo you're identifying is sent directly to Anthropic's API to generate a result. For a recipe import, the recipe text is.</li>
+    <li>For "Ask the Barkeep", your question, the conversation so far, the bottles you have in stock and the recipes in your book are sent directly to Anthropic's API.</li>
     <li>Your API key is stored in your device's Keychain and is never sent to us — it's sent only to Anthropic, as standard API authentication, directly from your device.</li>
     <li>Anthropic's own privacy practices govern data sent to their API — see <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic's Privacy Policy</a>.</li>
   </ul>
@@ -167,9 +174,7 @@
     <a href="https://www.upcitemdb.com" target="_blank" rel="noopener">UPCitemdb</a>
     and, if that doesn't find a match, to
     <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>,
-    to try to pre-fill the new bottle's brand, name, and category. This is
-    one of only two requests BarKeep makes to an external service without you
-    first entering an API key — the other being written tasting notes, below. Any details found this way are clearly
+    to try to pre-fill the new bottle's brand, name, and category. Any details found this way are clearly
     marked as coming from a product lookup and remain fully editable before
     you save the bottle.
   </p>
@@ -206,7 +211,7 @@
     <li>Also sent: if the reply mentioned any drinks from your recipe book, their <em>names</em>, and
       whether your current bottles could make them. This is what makes a bad answer diagnosable
       — a reply recommending something you plainly can't make is invisible in the text alone.
-      Your bottle list itself is never sent.</li>
+      Your bottle list itself is never sent. The app version and which AI model replied are sent too.</li>
     <li>The database only accepts new entries from the app — it cannot be used to read, edit, or delete anyone's logged conversations, including yours, enforced by the database itself, not just app behavior.</li>
     <li>Turning this off at any time stops it immediately, including mid-conversation; nothing sent before that point can be pulled back.</li>
     <li>With this setting off, each reply also has its own "Flag this reply" option — a one-time, explicit way to send just that specific question and answer, for a single bad reply, without turning on logging for every future conversation.</li>
@@ -226,7 +231,8 @@
   <ul>
     <li><strong>It only happens when you tap that button.</strong> Nothing is sent in the
       background, and nothing is sent for recipes you don't ask about.</li>
-    <li><strong>What is sent:</strong> that recipe's ingredient list — and nothing else. Not the
+    <li><strong>What is sent:</strong> that recipe's ingredient list, and a random identifier
+      the app makes up to count daily requests (see below). Not the
       recipe's name, not your inventory, not your other recipes, not your name, device, or
       Apple ID.</li>
     <li><strong>Where it goes:</strong> to a small BarKeep server (hosted on
@@ -242,8 +248,7 @@
   <ul>
     <li>The finished note and the ingredient list it was written from, so the same drink isn't paid
       for twice and so the quality of what BarKeep writes can actually be checked. <strong>The
-      recipe's name never leaves your phone at all</strong>, so if you named a drink something
-      private, that name is not sent anywhere and is not in our database.</li>
+      recipe's name is not sent</strong> when a note is written, so it isn't stored with the note.</li>
     <li>A count of how many notes your installation of the app has asked for today, to stop the
       feature being abused. It is a random identifier the app made up, not tied to you or your
       device, and it is deleted automatically every night.</li>
@@ -262,8 +267,8 @@
   <ul>
     <li><strong>What is sent:</strong> the message you wrote; your email address,
       <em>only</em> if you chose to type one so we can reply; the app version, iOS
-      version and device model (for example "iPhone17,1"); and a random identifier
-      the app makes up for feedback only. Nothing from your bar, recipes or chats is
+      version and device model (for example "iPhone17,1"); where in the app you opened the
+      form; and a random identifier the app makes up for feedback only. Nothing from your bar, recipes or chats is
       included.</li>
     <li><strong>Where it goes:</strong> through a small BarKeep server (hosted on
       <a href="https://supabase.com" target="_blank" rel="noopener">Supabase</a>) to a
@@ -316,7 +321,7 @@
     <li>No marketing or promotional notifications of any kind — see "Notifications" above for the one silent, contentless exception iCloud sync relies on.</li>
     <li>No advertising identifiers (IDFA), no cross-app or cross-site tracking — see "Usage analytics" above for the one analytics SDK the app does use, and how to turn it off.</li>
     <li>No selling or sharing of your data with data brokers or anyone else. What reaches our own server
-      (see "Written tasting notes" and "Feedback you send") is used only for those features.</li>
+      (see "Written tasting notes", "Feedback you send" and "Chat transcript logging") is used only for those features.</li>
   </ul>
 
   <h2>Data you can delete</h2>
